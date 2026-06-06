@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>거리 측정기</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="measure-panel" aria-labelledby="app-title">
+        <div class="title-block">
+          <p class="eyebrow">OpenStreetMap Nominatim</p>
+          <h1 id="app-title">거리 측정기</h1>
+        </div>
+
+        <form id="distance-form" class="search-form" autocomplete="off">
+          <div class="field-group">
+            <label for="start-input">출발지</label>
+            <div class="search-box">
+              <input
+                id="start-input"
+                name="start"
+                type="search"
+                placeholder="예: 서울역"
+                aria-describedby="start-help"
+                aria-autocomplete="list"
+                aria-controls="start-results"
+              />
+              <div id="start-results" class="result-list" role="listbox"></div>
+            </div>
+            <p id="start-help" class="field-note">검색 결과에서 실제 장소를 선택하세요.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="end-input">도착지</label>
+            <div class="search-box">
+              <input
+                id="end-input"
+                name="end"
+                type="search"
+                placeholder="예: 부산역"
+                aria-describedby="end-help"
+                aria-autocomplete="list"
+                aria-controls="end-results"
+              />
+              <div id="end-results" class="result-list" role="listbox"></div>
+            </div>
+            <p id="end-help" class="field-note">검색 결과에서 실제 장소를 선택하세요.</p>
+          </div>
+
+          <button class="primary-button" type="submit">총거리 계산</button>
+        </form>
+
+        <section id="summary" class="summary" aria-live="polite">
+          <p class="summary-label">총거리</p>
+          <p id="distance-output" class="distance-output">출발지와 도착지를 선택하세요.</p>
+          <a id="map-link" class="map-link hidden" href="#" target="_blank" rel="noreferrer">지도에서 보기</a>
+        </section>
+
+        <p id="status" class="status" role="status"></p>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
